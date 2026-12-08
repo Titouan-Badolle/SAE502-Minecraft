@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1190 845" width="1190" height="845" font-family="Segoe UI, Arial, sans-serif" font-size="13">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" width="1000" height="560" font-family="Segoe UI, Arial, sans-serif" font-size="14">
   <defs>
     <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
       <path d="M0,0 L10,5 L0,10 z" fill="#333"/>
@@ -8,133 +8,78 @@
     </marker>
   </defs>
 
-  <rect width="1190" height="845" fill="#ffffff"/>
+  <rect width="1000" height="560" fill="#ffffff"/>
 
-  <!-- Bande réseau IUT / VPN -->
-  <rect x="262" y="100" width="60" height="470" fill="#F1F1EE" stroke="#BBBBB5" stroke-dasharray="5 4"/>
-  <text x="292" y="120" text-anchor="middle" fill="#777" font-size="10">RÉSEAU IUT</text>
-  <text x="292" y="133" text-anchor="middle" fill="#777" font-size="10">/ VPN</text>
+  <!-- Acteurs -->
+  <rect x="15" y="95" width="165" height="50" rx="8" fill="#F7F7F5" stroke="#888"/>
+  <text x="97" y="125" text-anchor="middle" font-weight="bold">Joueur Minecraft</text>
+  <rect x="15" y="155" width="165" height="50" rx="8" fill="#F7F7F5" stroke="#888"/>
+  <text x="97" y="185" text-anchor="middle" font-weight="bold">Navigateur</text>
+  <rect x="15" y="380" width="165" height="60" rx="8" fill="#F7F7F5" stroke="#888"/>
+  <text x="97" y="407" text-anchor="middle" font-weight="bold">Poste admin</text>
+  <text x="97" y="427" text-anchor="middle" font-size="12" fill="#555">Ansible</text>
 
-  <!-- ===== Acteurs ===== -->
-  <rect x="15" y="135" width="240" height="85" rx="8" fill="#F7F7F5" stroke="#888"/>
-  <text x="135" y="160" text-anchor="middle" font-weight="bold">Joueur Minecraft</text>
-  <text x="135" y="180" text-anchor="middle" font-size="12">Lunar Client 1.21.8</text>
-  <text x="135" y="200" text-anchor="middle" font-size="11" fill="#555">(depuis le VPN : tunnel SSH → localhost)</text>
+  <!-- VM -->
+  <rect x="235" y="15" width="750" height="530" rx="10" fill="#FAFAF8" stroke="#555" stroke-width="1.5"/>
+  <text x="255" y="42" font-weight="bold" font-size="15">VM rt-sae502 · 192.168.119.6</text>
+  <text x="255" y="62" font-size="12" fill="#555">Pare-feu : ports 22, 80, 443, 25565</text>
 
-  <rect x="15" y="240" width="240" height="60" rx="8" fill="#F7F7F5" stroke="#888"/>
-  <text x="135" y="265" text-anchor="middle" font-weight="bold">Navigateur (admin / prof)</text>
-  <text x="135" y="284" text-anchor="middle" font-size="12">https://192.168.119.6</text>
-
-  <rect x="15" y="420" width="240" height="150" rx="8" fill="#F7F7F5" stroke="#888"/>
-  <text x="135" y="445" text-anchor="middle" font-weight="bold">Poste d'administration</text>
-  <text x="135" y="466" text-anchor="middle" font-size="12">PC Windows + WSL Ubuntu</text>
-  <text x="135" y="486" text-anchor="middle" font-size="12">Ansible 2.20 · ./deploy.sh -K</text>
-  <text x="135" y="506" text-anchor="middle" font-size="12">Vault (mot de passe hors dépôt)</text>
-  <text x="135" y="526" text-anchor="middle" font-size="12">Clé SSH ed25519</text>
-  <text x="135" y="552" text-anchor="middle" font-size="11" fill="#555">modules community.docker</text>
-
-  <!-- ===== VM ===== -->
-  <rect x="330" y="20" width="845" height="785" rx="10" fill="#FAFAF8" stroke="#555" stroke-width="1.5"/>
-  <text x="352" y="45" font-weight="bold" font-size="14">VM rt-sae502 · Ubuntu 26.04 · 192.168.119.6/20 · esx11 · 1 vCPU · 5,2 Go · docker-ce</text>
-  <text x="352" y="68" font-size="12" fill="#444">UFW : politique deny, ouverts 22 · 80 · 443 · 25565   |   sshd : clés uniquement, root interdit</text>
-  <text x="352" y="88" font-size="12" fill="#444">Docker contourne UFW pour les ports publiés : seul CT-proxy publie des ports</text>
-
-  <!-- Réseau infra_mc -->
-  <rect x="350" y="105" width="810" height="495" rx="10" fill="none" stroke="#378ADD" stroke-width="1.5" stroke-dasharray="8 5"/>
-  <text x="365" y="123" font-size="12" fill="#185FA5" font-weight="bold">Réseau Docker infra_mc · bridge 172.30.52.0/24 · passerelle .1</text>
-
-  <!-- Flux acteurs -> VM -->
-  <line x1="255" y1="175" x2="370" y2="175" stroke="#333" stroke-width="1.6" marker-end="url(#arr)"/>
-  <text x="292" y="167" text-anchor="middle" font-size="11">TCP 25565</text>
-  <line x1="255" y1="275" x2="370" y2="275" stroke="#333" stroke-width="1.6" marker-end="url(#arr)"/>
-  <text x="292" y="267" text-anchor="middle" font-size="11">HTTPS 443</text>
-  <line x1="255" y1="495" x2="330" y2="495" stroke="#777" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#arrd)"/>
-  <text x="292" y="487" text-anchor="middle" font-size="11">SSH 22</text>
+  <!-- Réseau Docker -->
+  <rect x="255" y="75" width="710" height="325" rx="10" fill="none" stroke="#378ADD" stroke-width="1.5" stroke-dasharray="8 5"/>
+  <text x="270" y="93" font-size="12" fill="#185FA5" font-weight="bold">Réseau Docker infra_mc · 172.30.52.0/24</text>
 
   <!-- CT-proxy -->
-  <rect x="370" y="145" width="330" height="180" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="1.5"/>
-  <text x="385" y="168" font-weight="bold" fill="#0C447C">CT-proxy · 172.30.52.11</text>
-  <text x="385" y="188" font-size="12" fill="#0C447C">Nginx 1.28-alpine</text>
-  <text x="385" y="210" font-size="12">Publie : 80 · 443 · 25565 (seul CT exposé)</text>
-  <text x="385" y="230" font-size="12">http :80 → redirection 301 vers HTTPS</text>
-  <text x="385" y="250" font-size="12">https :443 (cert auto-signé) → Grafana</text>
-  <text x="385" y="270" font-size="12">stream :25565 → CT-serveur :25565</text>
-  <text x="385" y="300" font-size="11" fill="#555">volumes (ro) : nginx.conf · stream.d · certs</text>
+  <rect x="280" y="105" width="260" height="95" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="1.5"/>
+  <text x="410" y="142" text-anchor="middle" font-weight="bold" fill="#0C447C">CT-proxy · .11</text>
+  <text x="410" y="165" text-anchor="middle" font-size="13">Nginx</text>
+  <text x="410" y="185" text-anchor="middle" font-size="12" fill="#555">seule porte d'entrée</text>
 
   <!-- CT-serveur -->
-  <rect x="810" y="145" width="330" height="180" rx="8" fill="#EAF3DE" stroke="#3B6D11" stroke-width="1.5"/>
-  <text x="825" y="168" font-weight="bold" fill="#27500A">CT-serveur · 172.30.52.12</text>
-  <text x="825" y="188" font-size="12" fill="#27500A">itzg/minecraft-server (Java 21)</text>
-  <text x="825" y="208" font-size="12">PaperMC 1.21.8 · 1,5 Go de RAM</text>
-  <text x="825" y="228" font-size="12">Plugin LuckPerms (stockage MariaDB)</text>
-  <text x="825" y="248" font-size="12">RCON :25575 (interne, mot de passe Vault)</text>
-  <rect x="825" y="262" width="300" height="26" rx="5" fill="#FFFFFF" stroke="#3B6D11" stroke-dasharray="4 3"/>
-  <text x="975" y="279" text-anchor="middle" font-size="11">node_exporter :9100 (même réseau que CT-serveur)</text>
-  <text x="825" y="310" font-size="11" fill="#555">volume : /opt/infra_mc/serveur → /data</text>
+  <rect x="680" y="105" width="260" height="95" rx="8" fill="#EAF3DE" stroke="#3B6D11" stroke-width="1.5"/>
+  <text x="810" y="142" text-anchor="middle" font-weight="bold" fill="#27500A">CT-serveur · .12</text>
+  <text x="810" y="165" text-anchor="middle" font-size="13">Minecraft (PaperMC)</text>
+  <text x="810" y="185" text-anchor="middle" font-size="12" fill="#555">plugin LuckPerms</text>
 
   <!-- CT-monitoring -->
-  <rect x="370" y="395" width="330" height="180" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.5"/>
-  <text x="385" y="418" font-weight="bold" fill="#3C3489">CT-monitoring · 172.30.52.14</text>
-  <text x="385" y="438" font-size="12" fill="#3C3489">Grafana 12.0.0 :3000</text>
-  <text x="385" y="458" font-size="12">Inscription désactivée · admin via Vault</text>
-  <text x="385" y="478" font-size="12">Source Prometheus + tableau de bord provisionnés</text>
-  <rect x="385" y="494" width="300" height="42" rx="5" fill="#FFFFFF" stroke="#534AB7" stroke-dasharray="4 3"/>
-  <text x="535" y="511" text-anchor="middle" font-size="11">Prometheus v3.5.0 :9090 (même réseau que Grafana)</text>
-  <text x="535" y="528" text-anchor="middle" font-size="11">collecte toutes les 15 s · rétention 7 jours</text>
-  <text x="385" y="562" font-size="11" fill="#555">volumes : grafana-data · prometheus-data · provisioning</text>
+  <rect x="280" y="285" width="260" height="95" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.5"/>
+  <text x="410" y="322" text-anchor="middle" font-weight="bold" fill="#3C3489">CT-monitoring · .14</text>
+  <text x="410" y="345" text-anchor="middle" font-size="13">Grafana + Prometheus</text>
+  <text x="410" y="365" text-anchor="middle" font-size="12" fill="#555">supervision</text>
 
   <!-- CT-db -->
-  <rect x="810" y="395" width="330" height="180" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="1.5"/>
-  <text x="825" y="418" font-weight="bold" fill="#633806">CT-db · 172.30.52.13</text>
-  <text x="825" y="438" font-size="12" fill="#633806">MariaDB 11.4 · base luckperms :3306</text>
-  <text x="825" y="458" font-size="12">Aucun port publié (joignable depuis infra_mc)</text>
-  <rect x="825" y="470" width="300" height="26" rx="5" fill="#FFFFFF" stroke="#854F0B" stroke-dasharray="4 3"/>
-  <text x="975" y="487" text-anchor="middle" font-size="11">mysqld_exporter :9104 (utilisateur lecture seule)</text>
-  <rect x="825" y="502" width="300" height="26" rx="5" fill="#FFFFFF" stroke="#854F0B" stroke-dasharray="4 3"/>
-  <text x="975" y="519" text-anchor="middle" font-size="11">node_exporter :9100</text>
-  <text x="825" y="552" font-size="11" fill="#555">volume : /opt/infra_mc/db → /var/lib/mysql</text>
+  <rect x="680" y="285" width="260" height="95" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="1.5"/>
+  <text x="810" y="322" text-anchor="middle" font-weight="bold" fill="#633806">CT-db · .13</text>
+  <text x="810" y="345" text-anchor="middle" font-size="13">MariaDB</text>
+  <text x="810" y="365" text-anchor="middle" font-size="12" fill="#555">base de données</text>
+
+  <!-- Sauvegarde -->
+  <rect x="255" y="430" width="710" height="90" rx="8" fill="#F1F1EE" stroke="#888"/>
+  <text x="610" y="462" text-anchor="middle" font-weight="bold">Sauvegarde automatique chaque nuit (3 h)</text>
+  <text x="610" y="487" text-anchor="middle" font-size="13">base de données + monde Minecraft · conservées 7 jours · restauration par script</text>
+
+  <!-- Flux acteurs -> VM -->
+  <line x1="180" y1="120" x2="280" y2="120" stroke="#333" stroke-width="1.8" marker-end="url(#arr)"/>
+  <text x="228" y="112" text-anchor="middle" font-size="12">25565</text>
+  <line x1="180" y1="180" x2="280" y2="180" stroke="#333" stroke-width="1.8" marker-end="url(#arr)"/>
+  <text x="228" y="172" text-anchor="middle" font-size="12">HTTPS</text>
+  <line x1="180" y1="410" x2="235" y2="410" stroke="#777" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arrd)"/>
+  <text x="208" y="402" text-anchor="middle" font-size="12">SSH</text>
 
   <!-- Flux internes -->
-  <line x1="700" y1="235" x2="810" y2="235" stroke="#333" stroke-width="1.6" marker-end="url(#arr)"/>
-  <text x="755" y="226" text-anchor="middle" font-size="11">TCP 25565</text>
+  <line x1="540" y1="152" x2="680" y2="152" stroke="#333" stroke-width="1.8" marker-end="url(#arr)"/>
+  <text x="610" y="143" text-anchor="middle" font-size="12">25565</text>
 
-  <line x1="535" y1="325" x2="535" y2="395" stroke="#333" stroke-width="1.6" marker-end="url(#arr)"/>
-  <text x="545" y="354" font-size="11">HTTPS → :3000</text>
-  <text x="545" y="368" font-size="11">(reverse proxy)</text>
+  <line x1="410" y1="200" x2="410" y2="285" stroke="#333" stroke-width="1.8" marker-end="url(#arr)"/>
+  <text x="422" y="248" font-size="12">HTTPS</text>
 
-  <line x1="975" y1="325" x2="975" y2="395" stroke="#333" stroke-width="1.6" marker-end="url(#arr)"/>
-  <text x="985" y="354" font-size="11">:3306</text>
-  <text x="985" y="368" font-size="11">(LuckPerms)</text>
+  <line x1="810" y1="200" x2="810" y2="285" stroke="#333" stroke-width="1.8" marker-end="url(#arr)"/>
+  <text x="822" y="248" font-size="12">3306</text>
 
-  <line x1="700" y1="505" x2="810" y2="505" stroke="#333" stroke-width="1.6" marker-end="url(#arr)"/>
-  <text x="755" y="494" text-anchor="middle" font-size="11">pull :9100</text>
-  <text x="755" y="522" text-anchor="middle" font-size="11">pull :9104</text>
+  <line x1="540" y1="345" x2="680" y2="345" stroke="#333" stroke-width="1.8" marker-end="url(#arr)"/>
+  <text x="610" y="336" text-anchor="middle" font-size="12">métriques</text>
 
-  <line x1="700" y1="430" x2="810" y2="310" stroke="#333" stroke-width="1.6" marker-end="url(#arr)"/>
-  <text x="768" y="385" font-size="11">pull :9100</text>
+  <line x1="540" y1="300" x2="682" y2="195" stroke="#333" stroke-width="1.8" marker-end="url(#arr)"/>
+  <text x="590" y="238" text-anchor="middle" font-size="12">métriques</text>
 
-  <!-- ===== Hôte : sauvegardes et données ===== -->
-  <rect x="350" y="620" width="400" height="170" rx="8" fill="#F1F1EE" stroke="#888"/>
-  <text x="365" y="643" font-weight="bold">Sauvegarde quotidienne (cron root, 3 h)</text>
-  <text x="365" y="664" font-size="12">infra_mc-backup.sh :</text>
-  <text x="375" y="682" font-size="12">1) dump SQL de CT-db (docker exec)</text>
-  <text x="375" y="700" font-size="12">2) RCON : save-off, save-all flush, tar, save-on</text>
-  <text x="375" y="718" font-size="12">3) test d'intégrité (gzip -t, tar -t)</text>
-  <text x="375" y="736" font-size="12">4) purge des sauvegardes de plus de 7 jours</text>
-  <text x="365" y="764" font-size="12">infra_mc-restore.sh : contrôle, arrêt, restauration</text>
-
-  <rect x="765" y="620" width="395" height="170" rx="8" fill="#F1F1EE" stroke="#888"/>
-  <text x="780" y="643" font-weight="bold">Données et secrets sur la VM</text>
-  <text x="780" y="664" font-size="12">/opt/infra_mc/{proxy, serveur, db, monitoring}</text>
-  <text x="780" y="684" font-size="12">/var/backups/infra_mc (droits 0700, root)</text>
-  <text x="780" y="704" font-size="12">group_vars/all/vault.yml : 5 secrets (AES-256)</text>
-  <text x="780" y="724" font-size="12">Certificat auto-signé : /opt/infra_mc/proxy/certs</text>
-  <text x="780" y="744" font-size="12">Tests : tests/verification.sh (20 contrôles)</text>
-  <text x="780" y="764" font-size="12">Documentation Sphinx · LANCEMENT.md</text>
-
-  <line x1="560" y1="620" x2="880" y2="578" stroke="#777" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#arrd)"/>
-  <text x="895" y="596" font-size="11" fill="#555">docker exec</text>
-
-  <!-- Légende -->
-  <text x="15" y="832" font-size="12" fill="#444">Trait plein : flux applicatif · Pointillé : administration et sauvegarde · Cadre pointillé interne : conteneur « sidecar » partageant la pile réseau de son parent (network_mode: container)</text>
+  <line x1="810" y1="430" x2="810" y2="380" stroke="#777" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arrd)"/>
 </svg>

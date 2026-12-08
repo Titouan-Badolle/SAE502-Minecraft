@@ -4,6 +4,12 @@ Architecture
 Vue d'ensemble
 --------------
 
+.. image:: schema_infrastructure.svg
+   :width: 100%
+   :alt: Schéma de l'infrastructure : VM, réseau infra_mc, 4 conteneurs, sauvegardes
+
+Version texte :
+
 ::
 
                     Joueurs (TCP 25565)      Administrateur (HTTPS 443)

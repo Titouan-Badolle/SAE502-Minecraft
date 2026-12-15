@@ -26,9 +26,9 @@ Les conteneurs communiquent sur un réseau bridge Docker dédié `infra_mc` (172
    ./deploy.sh -K -i inventory_local.yml   # depuis la VM elle-même (nécessite Ansible installé sur la VM)
    ./deploy.sh -K --tags maintenance       # un seul rôle (init, infra, jeu ou maintenance)
    ```
-3. Vérifier le résultat (20 contrôles automatiques, à lancer sur la VM) :
+3. Vérifier le résultat (20 contrôles automatiques, envoyés à la VM par SSH depuis le poste d'administration) :
    ```bash
-   bash tests/verification.sh
+   ssh rt@192.168.119.6 bash -s < tests/verification.sh
    ```
    Relancer `./deploy.sh -K` doit afficher `changed=0` : le déploiement est idempotent.
 

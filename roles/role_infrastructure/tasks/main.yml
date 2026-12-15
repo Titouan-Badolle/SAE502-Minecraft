@@ -41,6 +41,7 @@
       test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
       interval: 5s
       retries: 10
+  register: ct_db_deploy
 
 - name: Attendre que MariaDB soit prête (healthcheck)
   community.docker.docker_container_info:
@@ -71,11 +72,14 @@
 
 # Les exporters partagent la pile réseau de CT-db : ils ont son IP (.13)
 # et joignent MariaDB en localhost, sans exposer le port 3306.
+# restart : si CT-db a été relancé, sa pile réseau est neuve ; l'exporter
+# resterait accroché à l'ancienne, donc on le relance avec lui.
 - name: Déployer mysqld_exporter dans CT-db
   community.docker.docker_container:
     name: CT-db-mysqld-exporter
     image: "{{ mysqld_exporter_image }}"
     restart_policy: unless-stopped
+    restart: "{{ ct_db_deploy.changed }}"
     network_mode: container:CT-db
     command:
       - --mysqld.address=127.0.0.1:3306
@@ -88,6 +92,7 @@
     name: CT-db-node-exporter
     image: "{{ node_exporter_image }}"
     restart_policy: unless-stopped
+    restart: "{{ ct_db_deploy.changed }}"
     network_mode: container:CT-db
     # Lecture seule du disque de la VM : sans cela node_exporter ne voit que
     # le système de fichiers du conteneur (overlay), ignoré par défaut.
@@ -163,6 +168,7 @@
     volumes:
       - "{{ infra_dir }}/monitoring/grafana-data:/var/lib/grafana"
       - "{{ infra_dir }}/monitoring/grafana-provisioning:/etc/grafana/provisioning:ro"
+  register: ct_monitoring_deploy
 
 # Prometheus partage la pile réseau de Grafana : même IP (.14), donc un seul
 # "CT-monitoring" vu du réseau, avec deux processus isolés (principe du pod).
@@ -171,6 +177,7 @@
     name: CT-monitoring-prometheus
     image: "{{ prometheus_image }}"
     restart_policy: unless-stopped
+    restart: "{{ ct_monitoring_deploy.changed }}"
     network_mode: container:CT-monitoring
     command:
       - --config.file=/etc/prometheus/prometheus.yml

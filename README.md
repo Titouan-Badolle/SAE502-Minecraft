@@ -9,7 +9,8 @@ Ce projet consiste à automatiser de bout en bout le déploiement d'une infrastr
 - Des sauvegardes automatisées avec tests de restauration.
 
 ## Architecture
-L'ensemble est orchestré via Ansible et déployé à l'aide des modules `community.docker` sur une machine virtuelle hôte Ubuntu 26.04 (192.168.108.6, VM du TP réutilisée). 
+L'ensemble est orchestré via Ansible et déployé à l'aide des modules `community.docker` sur une machine virtuelle hôte Ubuntu 26.04 (`rt-sae502`, 192.168.119.6).
+Ansible tourne sur un **poste d'administration** (PC avec WSL), qui pilote la VM en SSH par clé : le dépôt et le mot de passe du coffre Vault ne sont jamais copiés sur la VM.
 Les conteneurs communiquent sur un réseau bridge Docker dédié `infra_mc` (172.30.52.0/24) pour éviter tout conflit de routage.
 
 ## Prérequis
@@ -22,8 +23,14 @@ Les conteneurs communiquent sur un réseau bridge Docker dédié `infra_mc` (172
 2. Lancer le playbook (`-K` demande le mot de passe sudo) :
    ```bash
    ./deploy.sh -K                          # depuis le poste d'administration, en SSH
-   ./deploy.sh -K -i inventory_local.yml   # depuis la VM elle-même (connexion locale)
+   ./deploy.sh -K -i inventory_local.yml   # depuis la VM elle-même (nécessite Ansible installé sur la VM)
+   ./deploy.sh -K --tags maintenance       # un seul rôle (init, infra, jeu ou maintenance)
    ```
+3. Vérifier le résultat (20 contrôles automatiques, à lancer sur la VM) :
+   ```bash
+   bash tests/verification.sh
+   ```
+   Relancer `./deploy.sh -K` doit afficher `changed=0` : le déploiement est idempotent.
 
 ## Points techniques
 - Ubuntu 26.04 utilise `sudo-rs` par défaut : Ansible ne reconnaît pas son invite de mot de passe, d'où `ansible_become_exe: sudo.ws` dans l'inventaire.

@@ -1,9 +1,11 @@
 ---
+# Sans option, les 4 rôles s'exécutent dans l'ordre.
+# Un seul rôle : ./deploy.sh -K --tags maintenance  (init, infra, jeu, maintenance)
 - name: Déploiement de l'infrastructure Minecraft
   hosts: docker_host
   become: true
   roles:
-    - role_init_host
-    - role_infrastructure
-    - role_game_deploy
-    - role_maintenance
+    - { role: role_init_host, tags: [init] }
+    - { role: role_infrastructure, tags: [infra] }
+    - { role: role_game_deploy, tags: [jeu] }
+    - { role: role_maintenance, tags: [maintenance] }

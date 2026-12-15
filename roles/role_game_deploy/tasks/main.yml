@@ -26,12 +26,16 @@
       LUCKPERMS_DATA_PASSWORD: "{{ vault_db_password }}"
     volumes:
       - "{{ infra_dir }}/serveur:/data"
+  register: ct_serveur_deploy
 
+# restart : si CT-serveur a été relancé, sa pile réseau est neuve ; l'exporter
+# resterait accroché à l'ancienne, donc on le relance avec lui.
 - name: Déployer node_exporter dans CT-serveur
   community.docker.docker_container:
     name: CT-serveur-node-exporter
     image: "{{ node_exporter_image }}"
     restart_policy: unless-stopped
+    restart: "{{ ct_serveur_deploy.changed }}"
     network_mode: container:CT-serveur
     # Lecture seule du disque de la VM : sans cela node_exporter ne voit que
     # le système de fichiers du conteneur (overlay), ignoré par défaut.
